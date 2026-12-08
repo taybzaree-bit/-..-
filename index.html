@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون ریاضی هفتم — فصل ۱ و ۲ | دبیر: طیب زارعی</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Vazirmatn, "IRANSans", Tahoma, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #eef2f7 0%, #e0e7ff 100%);
+    margin: 0; padding: 20px; line-height: 1.95; color: #1e293b;
+  }
+  .container {
+    max-width: 920px; margin: auto; background: #fff;
+    padding: 30px 35px; border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30,58,138,.15);
+  }
+  h1 {
+    text-align: center; font-size: 22px; color: #1e3a8a;
+    margin: 0 0 6px;
+  }
+  .teacher { text-align: center; font-size: 15px; color: #475569; margin-bottom: 18px; }
+  .teacher b { color: #b91c1c; font-size: 16px; }
+
+  .info {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    background: #f1f5f9; border: 1px dashed #94a3b8;
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 12px;
+  }
+  .info label { font-size: 14px; font-weight: bold; }
+  .info input {
+    border: none; border-bottom: 2px solid #64748b;
+    background: transparent; font-family: inherit; font-size: 14px;
+    padding: 2px 6px; outline: none; min-width: 170px;
+  }
+  .info input:focus { border-bottom-color: #2563eb; }
+
+  .note {
+    text-align: center; background: #dbeafe; color: #1e40af;
+    font-size: 13.5px; font-weight: bold; border-radius: 8px;
+    padding: 8px; margin-bottom: 22px;
+  }
+
+  .q {
+    border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 14px; background: #fcfdff;
+    transition: .2s;
+  }
+  .q:hover { border-color: #93c5fd; }
+  .q-title {
+    font-weight: bold; font-size: 15px; margin-bottom: 10px; color: #0f172a;
+  }
+  .q-title span.num {
+    display: inline-block; background: #2563eb; color: #fff;
+    width: 26px; height: 26px; line-height: 26px; text-align: center;
+    border-radius: 50%; font-size: 13px; margin-left: 8px;
+  }
+  .q-title .ch {
+    display: inline-block; background: #f1f5f9; color: #475569;
+    font-size: 11px; font-weight: normal; padding: 1px 7px;
+    border-radius: 6px; margin-right: 6px;
+  }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+  .options label {
+    display: flex; align-items: center; gap: 8px; font-size: 14.5px;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    transition: .15s; border: 1px solid transparent;
+  }
+  .options label:hover { background: #eff6ff; }
+  .options input[type=radio] { accent-color: #2563eb; width: 16px; height: 16px; cursor: pointer; }
+  .options label.correct { background: #dcfce7; color: #166534; font-weight: bold; border-color: #86efac; }
+  .options label.wrong   { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+  .btn {
+    display: block; width: 100%; padding: 13px; font-family: inherit;
+    font-size: 16px; font-weight: bold; color: #fff;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    border: none; border-radius: 10px; cursor: pointer;
+    margin-top: 22px; transition: .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,.4); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .btn.gray { background: linear-gradient(135deg, #64748b, #475569); margin-top: 12px; }
+  .btn.gray:hover { box-shadow: 0 8px 20px rgba(71,85,105,.4); }
+
+  #result {
+    display: none; margin-top: 22px; border-radius: 12px;
+    padding: 20px; text-align: center; font-size: 17px; font-weight: bold;
+  }
+  #result .score { font-size: 34px; display: block; margin: 6px 0; letter-spacing: 1px; }
+  .pass { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+  .fail { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
+
+  #key { display: none; margin-top: 26px; }
+  #key h2 {
+    text-align: center; font-size: 18px; color: #1e3a8a;
+    border-bottom: 3px solid #2563eb; padding-bottom: 8px;
+  }
+  .key-item {
+    border-right: 4px solid #22c55e; background: #f8fafc;
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px;
+  }
+  .key-item .ans { color: #15803d; font-weight: bold; }
+  .key-item .exp { color: #475569; font-size: 13.5px; }
+  .key-item .your { font-size: 13px; margin-top: 4px; }
+  .your.ok { color: #15803d; }
+  .your.no { color: #b91c1c; }
+
+  footer {
+    text-align: center; font-size: 12.5px; color: #94a3b8;
+    margin-top: 28px; border-top: 1px dashed #cbd5e1; padding-top: 12px;
+  }
+  .hint {
+    font-size: 12px; color: #64748b; text-align: center;
+    margin-top: -4px; margin-bottom: 16px;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; }
+    .btn { display: none; }
+    #key { display: block !important; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>آزمون ریاضی پایه هفتم — فصل ۱ و ۲</h1>
+  <div class="teacher">دبیر: <b>طیب زارعی</b></div>
+
+  <div class="info">
+    <label>نام و نام خانوادگی: <input type="text" id="fullname" placeholder="........................................"></label>
+    <label>کلاس: <input type="text" id="classname" style="min-width:70px" placeholder="........"></label>
+    <label>تاریخ: <input type="text" id="examdate" style="min-width:110px" placeholder="........"></label>
+  </div>
+  <div class="hint">⚠️ توجه: هر نام فقط یک بار مجاز به شرکت در آزمون است.</div>
+
+  <div class="note">۲۰ سؤال چهارگزینه‌ای — هر سؤال ۱ نمره — مجموع: ۲۰ نمره</div>
+
+  <form id="quiz" onsubmit="return false;"></form>
+
+  <button class="btn" id="submitBtn" onclick="submitQuiz()">✅ تصحیح آزمون و محاسبه نمره</button>
+  <button class="btn gray" id="keyBtn" onclick="toggleKey()">📖 نمایش پاسخنامه تشریحی</button>
+
+  <div id="result"></div>
+  <div id="key"></div>
+
+  <footer>آزمون ریاضی هفتم — فصل ۱ (راهبردهای حل مسئله) و فصل ۲ (عددهای صحیح) | دبیر: طیب زارعی</footer>
+</div>
+
+<script>
+/* ============================================================
+   بانک سؤالات — ۲۰ سؤال (۷ سؤال فصل ۱ + ۱۳ سؤال فصل ۲)
+   ============================================================ */
+const questions = [
+  /* ---------- فصل ۱: راهبردهای حل مسئله ---------- */
+  {
+    ch: "فصل ۱",
+    q: "در دنباله ۲، ۵، ۱۰، ۱۷، ۲۶، ... عدد بعدی کدام است؟",
+    opts: ["۳۵", "۳۶", "۳۷", "۳۸"],
+    ans: 2,
+    exp: "اختلاف جمله‌های متوالی: ۳، ۵، ۷، ۹ و ... است. اختلاف بعدی ۱۱ خواهد بود: ۲۶ + ۱۱ = ۳۷"
+  },
+  {
+    ch: "فصل ۱",
+    q: "عددی را ۳ برابر کردیم و سپس ۵ به آن افزودیم، حاصل ۲۳ شد. آن عدد کدام است؟",
+    opts: ["۵", "۶", "۷", "۸"],
+    ans: 1,
+    exp: "با راهبرد کار معکوس: ۲۳ − ۵ = ۱۸ و ۱۸ ÷ ۳ = ۶ (بررسی: ۶×۳=۱۸ و ۱۸+۵=۲۳ ✓)"
+  },
+  {
+    ch: "فصل ۱",
+    q: "در دنباله ۱، ۴، ۹، ۱۶، ۲۵، ... جمله هشتم چند است؟",
+    opts: ["۴۹", "۵۶", "۶۴", "۸۱"],
+    ans: 2,
+    exp: "این دنباله، مربع اعداد طبیعی است: ۱²، ۲²، ۳²، ... پس جمله هشتم = ۸² = ۶۴"
+  },
+  {
+    ch: "فصل ۱",
+    q: "در دنباله اعداد مثلثی ۱، ۳، ۶، ۱۰، ۱۵، ... جمله ششم کدام است؟",
+    opts: ["۱۸", "۲۰", "۲۱", "۲۸"],
+    ans: 2,
+    exp: "هر جمله = جمله قبلی + شماره جمله. جمله ششم = ۱۵ + ۶ = ۲۱"
+  },
+  {
+    ch: "فصل ۱",
+    q: "حلزونی هر روز ۳ متر بالا می‌رود و شب ۱ متر پایین می‌آید. اگر از پای دیوار شروع کند، در چند روز به ارتفاع ۱۰ متر می‌رسد؟",
+    opts: ["۴", "۵", "۶", "۷"],
+    ans: 1,
+    exp: "روز ۱: تا ۲، روز ۲: تا ۴، روز ۳: تا ۶، روز ۴: تا ۸، روز ۵: از ۸ سه متر بالا می‌رود و به ۱۱ می‌رسد (یعنی از ۱۰ عبور می‌کند) → ۵ روز"
+  },
+  {
+    ch: "فصل ۱",
+    q: "در دنباله ۳، −۶، ۱۲، −۲۴، ... جمله پنجم کدام است؟",
+    opts: ["−۴۸", "۴۸", "−۹۶", "۹۶"],
+    ans: 1,
+    exp: "هر جمله = جمله قبلی × (−۲). جمله پنجم = (−۲۴) × (−۲) = ۴۸"
+  },
+  {
+    ch: "فصل ۱",
+    q: "مجموع دو عدد صحیح متوالی ۲۷ است. عدد بزرگ‌تر کدام است؟",
+    opts: ["۱۲", "۱۳", "۱۴", "۱۵"],
+    ans: 2,
+    exp: "x + (x+۱) = ۲۷ ⇒ ۲x = ۲۶ ⇒ x = ۱۳ و عدد بزرگ‌تر ۱۴ است."
+  },
+
+  /* ---------- فصل ۲: عددهای صحیح ---------- */
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۸) + (+۵) − (−۳) کدام است؟",
+    opts: ["−۶", "۰", "۶", "۱۶"],
+    ans: 1,
+    exp: "−(−۳) = +۳ ⇒ (−۸) + ۵ + ۳ = ۰"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل |−۷| − |+۳| کدام است؟",
+    opts: ["−۴", "۴", "۱۰", "−۱۰"],
+    ans: 1,
+    exp: "قدر مطلق همیشه نامنفی است: |−۷| = ۷ و |+۳| = ۳ ⇒ ۷ − ۳ = ۴"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۶) × (+۴) کدام است؟",
+    opts: ["۲۴", "−۲۴", "−۱۰", "۱۰"],
+    ans: 1,
+    exp: "حاصل‌ضرب دو عدد با علامت‌های مخالف، منفی است: ۶ × ۴ = ۲۴ ⇒ جواب −۲۴"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۴۸) ÷ (−۶) کدام است؟",
+    opts: ["−۸", "۸", "−۴۲", "۴۲"],
+    ans: 1,
+    exp: "تقسیم دو عدد منفی، نتیجه مثبت می‌دهد: ۴۸ ÷ ۶ = ۸ ⇒ جواب ۸"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۲)⁵ کدام است؟",
+    opts: ["۳۲", "−۳۲", "−۱۰", "۱۰"],
+    ans: 1,
+    exp: "توان فرد است، پس علامت منفی می‌ماند: (−۲)×(−۲)×(−۲)×(−۲)×(−۲) = −۳۲"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۳)² + (−۲)³ کدام است؟",
+    opts: ["−۱", "۱", "۱۷", "−۱۷"],
+    ans: 1,
+    exp: "(−۳)² = ۹ و (−۲)³ = −۸ ⇒ ۹ + (−۸) = ۱"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل عبارت ۱۲ − (۳ − ۸) کدام است؟",
+    opts: ["−۱۷", "۱۷", "۷", "−۷"],
+    ans: 1,
+    exp: "ابتدا داخل پرانتز: ۳ − ۸ = −۵ سپس ۱۲ − (−۵) = ۱۲ + ۵ = ۱۷"
+  },
+  {
+    ch: "فصل ۲",
+    q: "مجموع عددهای صحیحی که بین −۴ و ۳ قرار دارند (بدون شمردن −۴ و ۳) کدام است؟",
+    opts: ["۳", "−۳", "۰", "۱"],
+    ans: 1,
+    exp: "اعداد: −۳، −۲، −۱، ۰، ۱، ۲ ⇒ مجموع = −۳−۲−۱+۰+۱+۲ = −۳"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۴) × (−۵) × (−۲) کدام است؟",
+    opts: ["۴۰", "−۴۰", "۲۰", "−۲۰"],
+    ans: 1,
+    exp: "(−۴)×(−۵) = +۲۰ و ۲۰ × (−۲) = −۴۰ (سه علامت منفی ⇒ نتیجه منفی)"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل −۳ + ۸ × (−۲) کدام است؟",
+    opts: ["۱۹", "−۱۹", "۱۳", "−۱۳"],
+    ans: 1,
+    exp: "ابتدا ضرب: ۸ × (−۲) = −۱۶ سپس −۳ + (−۱۶) = −۱۹"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل |−۱۲| ÷ |−۳| کدام است؟",
+    opts: ["۴", "−۴", "۹", "۳۶"],
+    ans: 0,
+    exp: "|−۱۲| = ۱۲ و |−۳| = ۳ ⇒ ۱۲ ÷ ۳ = ۴"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۱۵) + (−۸) + (+۲۳) کدام است؟",
+    opts: ["۰", "۴۶", "−۴۶", "۳۰"],
+    ans: 0,
+    exp: "(−۱۵) + (−۸) = −۲۳ سپس −۲۳ + ۲۳ = ۰"
+  },
+  {
+    ch: "فصل ۲",
+    q: "حاصل (−۲)³ − (−۲)² کدام است؟",
+    opts: ["۱۲", "−۱۲", "−۴", "۴"],
+    ans: 1,
+    exp: "(−۲)³ = −۸ و (−۲)² = ۴ ⇒ −۸ − ۴ = −۱۲"
+  }
+];
+
+/* ============================================================
+   مدیریت localStorage — قفل تک‌بار شرکت با یک نام
+   ============================================================ */
+const STORAGE_KEY = "riazi7_ch1ch2_attempts";
+
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch (e) { return {}; }
+}
+function saveAttempts(a) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(a)); }
+  catch (e) { console.warn("localStorage در دسترس نیست."); }
+}
+function normalizeName(s) {
+  return s.trim().replace(/\s+/g, " ");
+}
+
+/* ============================================================
+   ساخت آزمون
+   ============================================================ */
+const form = document.getElementById("quiz");
+questions.forEach((item, i) => {
+  const div = document.createElement("div");
+  div.className = "q";
+  div.id = "q" + i;
+
+  let html = `<div class="q-title">
+                <span class="num">${i + 1}</span>
+                <span class="ch">${item.ch}</span>
+                ${item.q}
+              </div><div class="options">`;
+  item.opts.forEach((opt, j) => {
+    html += `<label id="opt-${i}-${j}">
+               <input type="radio" name="q${i}" value="${j}">
+               <span>${opt}</span>
+             </label>`;
+  });
+  html += `</div>`;
+  div.innerHTML = html;
+  form.appendChild(div);
+});
+
+/* ============================================================
+   تصحیح و قفل تک‌بار
+   ============================================================ */
+let submitted = false;
+
+function submitQuiz() {
+  if (submitted) return;
+
+  const rawName = document.getElementById("fullname").value;
+  const name = normalizeName(rawName);
+
+  if (!name) {
+    alert("لطفاً ابتدا نام و نام خانوادگی خود را وارد کنید.");
+    document.getElementById("fullname").focus();
+    return;
+  }
+  if (name.length < 3) {
+    alert("نام وارد شده معتبر نیست. لطفاً نام و نام خانوادگی کامل خود را وارد کنید.");
+    document.getElementById("fullname").focus();
+    return;
+  }
+
+  const attempts = getAttempts();
+  if (attempts[name]) {
+    const prev = attempts[name];
+    alert(
+      "شما (" + name + ") قبلاً در این آزمون شرکت کرده‌اید.\n" +
+      "نمره قبلی شما: " + prev.score + " از ۲۰\n" +
+      "امکان شرکت مجدد وجود ندارد."
+    );
+    return;
+  }
+
+  /* محاسبه نمره */
+  let score = 0, answered = 0;
+  const userAnswers = [];
+
+  questions.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+    const val = chosen ? Number(chosen.value) : null;
+    userAnswers.push(val);
+    if (val !== null) answered++;
+
+    if (val === item.ans) {
+      score++;
+      document.getElementById(`opt-${i}-${item.ans}`).classList.add("correct");
+    } else {
+      if (val !== null) document.getElementById(`opt-${i}-${val}`).classList.add("wrong");
+      document.getElementById(`opt-${i}-${item.ans}`).classList.add("correct");
+    }
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.disabled = true);
+  });
+
+  /* ذخیره در localStorage */
+  attempts[name] = {
+    score: score,
+    total: questions.length,
+    date: new Date().toLocaleString("fa-IR"),
+    ts: Date.now()
+  };
+  saveAttempts(attempts);
+
+  /* نمایش نتیجه */
+  const res = document.getElementById("result");
+  res.style.display = "block";
+  res.className = score >= 10 ? "pass" : "fail";
+  res.innerHTML = `
+    <div>${name} عزیز، نمره‌ی شما:</div>
+    <span class="score">${score} / ۲۰</span>
+    <div style="font-size:14px;font-weight:normal;margin-top:6px">
+      پاسخ‌داده‌شده: ${answered} از ۲۰ &nbsp;|&nbsp;
+      صحیح: ${score} &nbsp;|&nbsp; غلط: ${answered - score}
+    </div>
+    <div style="font-size:15px;margin-top:8px">
+      ${score === 20 ? "عالی! 🌟 تمام سؤالات درست بود." :
+        score >= 16 ? "بسیار خوب! 👏 تسلط خوبی داری." :
+        score >= 10 ? "قابل قبول است، با تمرین بیشتر بهتر می‌شوی. 💪" :
+        "نیاز به تمرین بیشتر داری. پاسخنامه را با دقت مطالعه کن. 📚"}
+    </div>`;
+
+  submitted = true;
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitBtn").textContent = "✔ آزمون ثبت شد";
+
+  buildKey(userAnswers);
+  res.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ============================================================
+   پاسخنامه تشریحی
+   ============================================================ */
+function buildKey(userAnswers) {
+  const key = document.getElementById("key");
+  let html = `<h2>پاسخنامه تشریحی — دبیر: طیب زارعی</h2>`;
+
+  questions.forEach((item, i) => {
+    const ua = userAnswers ? userAnswers[i] : null;
+    let yourLine = "";
+    if (userAnswers) {
+      if (ua === null) {
+        yourLine = `<div class="your no">پاسخ شما: بدون پاسخ ✗</div>`;
+      } else if (ua === item.ans) {
+        yourLine = `<div class="your ok">پاسخ شما: «${item.opts[ua]}» ✓</div>`;
+      } else {
+        yourLine = `<div class="your no">پاسخ شما: «${item.opts[ua]}» ✗</div>`;
+      }
+    }
+    html += `<div class="key-item">
+      <div><b>سؤال ${i + 1} (${item.ch}):</b> ${item.q}</div>
+      <div class="ans">پاسخ صحیح: ${item.opts[item.ans]}</div>
+      <div class="exp">📝 توضیح: ${item.exp}</div>
+      ${yourLine}
+    </div>`;
+  });
+
+  key.innerHTML = html;
+}
+
+function toggleKey() {
+  const key = document.getElementById("key");
+  const btn = document.getElementById("keyBtn");
+  if (!key.innerHTML) buildKey(null);
+  if (key.style.display === "block") {
+    key.style.display = "none";
+    btn.textContent = "📖 نمایش پاسخنامه تشریحی";
+  } else {
+    key.style.display = "block";
+    btn.textContent = "🙈 بستن پاسخنامه";
+    key.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+/* ============================================================
+   توضیح برای دبیر:
+   برای پاک کردن سابقه شرکت‌کنندگان (پایان ترم جدید)، در کنسول مرورگر
+   (F12 → Console) این دستور را اجرا کنید:
+
+       localStorage.removeItem("riazi7_ch1ch2_attempts");
+
+   یا در صفحه کلیدها: Ctrl+Shift+Delete و پاک کردن داده‌های سایت.
+   ============================================================ */
+</script>
+</body>
+  </html>
